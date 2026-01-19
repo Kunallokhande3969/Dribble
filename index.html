@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div id="main">
+
+        <div id="page1">
+            <div id="nav">
+
+                <div id="PageNav">
+
+                    <img src="data:image/png;base64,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"
+                        alt="">
+
+                    <div id="nav2">
+                        <a href="">explore</a>
+                        <a href="">Hire Talent</a>
+                        <a href="">Get Hired</a>
+                        <a href="">Community</a>
+                        <a href=""></a>
+                    </div>
+                </div>
+                <div id="nav3">
+                    <a href="">Sign Up</a>
+                    <Button>Login</Button>
+                </div>
+
+
+            </div>
+
+            <div id="body-contant">
+
+                <div id="left-body">
+
+                    <h1> Discover the <br>
+                        World’s Top <br> Designers</h1>
+
+                    <p>Explore work from the most talented and accomplished designers ready to take on your next
+                        project.</p>
+
+                    <div id="buttons">
+
+                        <button class="shose">Shots</button>
+                        <button>Designers</button>
+                        <button>Services</button>
+
+                    </div>
+
+
+                    <input type="text" placeholder="what  type of design you intrested in ? ">
+                    <div id="pouler">
+
+                        <h3>Populer: </h3>
+                        <div>
+                            <button>dashboard</button>
+                            <button>landing page</button>
+                            <button>e-commerce</button>
+                            <button>logo</button>
+                        </div>
+                    </div>
+
+
+
+
+
+
+                </div>
+                <div id="right-body">
+
+                    <div id="videodiv">
+                        <video autoplay loop muted
+                            src="https://cdn.dribbble.com/uploads/67241/original/3f3fe87d80af4ab22ac90ab74967e7fb.mp4?1765339852">
+
+                        </video>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+        <div id="page2">
+
+            <div id="page2top">
+                <button>Start a project Brief</button>
+                <p>Tell us what you need and instantly connect with world-class talent ready to work on your project.
+                </p>
+            </div>
+            <div id="page2nav">
+                <button>Populer</button>
+                <div id="div">
+
+                    <a href="">Discover</a>
+                    <a href="">Animation</a>
+                    <a href="">Branding</a>
+                    <a href="">Mobile</a>
+                    <a href="">Print</a>
+                    <a href="">Product Design</a>
+                    <a href="">Typography</a>
+                    <a href="">web design</a>
+                    <a href="">illustration</a>
+
+                </div>
+                <button>Filters</button>
+            </div>
+            <div id="card-section">
+
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46425628/file/still-016f59b5156db49310955196c2e3f438.png?format=webp&resize=1200x900&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46427756/file/7d1cfdaa1f1f5bc4237bf3e24002cd76.png?format=webp&resize=1200x900&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46425269/file/ffa7e920357f63dcae28f1918068122b.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46430042/file/798c2eb743a97d6864ad0829f568b6ab.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46427687/file/791c3efc9860b1ef91156144521946dd.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46107980/file/1d2134d5b6363b97a04fb9d5359c534d.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46427672/file/18dbc8205fbdc1df4317064e77bac013.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46430111/file/still-771fb82f1c41ff2c86c1c4a8463e721e.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46422355/file/54422380af6824285c4c406733540697.jpg?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46428138/file/9e6c01c60985033fc481c75733db5edf.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46059864/file/c676cb7edcceaaaf5dbcd9e00a453fb0.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46422289/file/e07525bb6abfc84e3ff2e6a0b3601662.jpg?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46425976/file/1e4d7c58e5ac993ee4a3d8f3de043679.jpg?crop=0x0-6667x5000&format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46430691/file/08e76882ce92ec787a4cf92b754687cc.jpg?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46083127/file/fc50d6969846d0cc55dbe2df16bfaeb9.jpg?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+
+                    <img src="https://cdn.dribbble.com/userupload/46423512/file/still-9588375ac25eff0c20cbc03422347a71.png?format=webp&resize=320x240&vertical=center"
+                        alt="">
+                    <div id="effect">
+                        <h4>Format Landing.....</h4>
+                    </div>
+
+                    <div id="cardnav">
+                        <div id="p1">
+                            <h4>Emote</h4>
+                            <h4>TEAM</h4>
+                        </div>
+
+                        <div id="p2">
+                            <h4>Herat</h4>
+                            <h4>View</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="page3">
+            <div id="page3nav">
+
+                <div id="Sign">
+
+                    <button>Sign Up to continue</button>
+
+                    <div id="circle">⬆️</div>
+                </div>
+            </div>
+            <div id="marqueediv">
+                <div class="marquee-track">
+                    <div class="mdiv">
+                         <img src="https://cdn.dribbble.com/userupload/45854573/file/70a6cbc104791ba4ae64fcf8ef4d13d5.png?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Mobile</h5> 
+                    </div>
+                    <div class="mdiv">
+
+                        <img src="https://cdn.dribbble.com/userupload/45061726/file/still-cfc1804383dd4aa5a4b61b5341304c30.png?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Animation</h5> 
+                    </div>
+                    <div class="mdiv">
+
+                        <img src="https://cdn.dribbble.com/userupload/43838672/file/original-d6313eb40eac20ba2f4dd8638b3067cf.jpg?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Print</h5> 
+                    </div>
+                    <div class="mdiv">
+
+                        <img src="https://cdn.dribbble.com/userupload/43130322/file/original-90810204d6e833b2f6be208265eda70e.jpg?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Branding</h5> 
+                    </div>
+                    <div class="mdiv">
+                        <img src="https://cdn.dribbble.com/userupload/45061726/file/still-cfc1804383dd4aa5a4b61b5341304c30.png?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Web Design</h5> 
+                    </div>
+                    <div class="mdiv">
+
+                        <img src="https://cdn.dribbble.com/userupload/44339216/file/c584e7158df748f31069a2ea0437bdf7.png?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Product Design</h5> 
+                    </div>
+                    <div class="mdiv">
+                        <img src="https://cdn.dribbble.com/userupload/44414028/file/390e010d2d59cba8e03a85bb5d7eb0b9.jpg?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>illustration</h5> 
+                    </div>
+                    <div class="mdiv">
+                         <img src="https://cdn.dribbble.com/userupload/15813509/file/original-4a364585d8c798c980f9a9c01c92e945.png?format=webp&resize=200x150&vertical=center" alt="">
+                        <h5>Typography</h5> 
+                    </div>
+              
+                </div>
+            </div>
+
+
+
+            
+                  <div id="nav">
+                <div id="PageNav">
+
+                    <img src="data:image/png;base64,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"
+                        alt="">
+
+                    <div id="nav2">
+                        <a href="">explore</a>
+                        <a href="">Hire Talent</a>
+                        <a href="">Get Hired</a>
+                        <a href="">Community</a>
+                        <a href=""></a>
+                    </div>
+                </div>
+                <div id="nav3">
+                    <a href="">Sign Up</a>
+                    <Button>Login</Button>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
